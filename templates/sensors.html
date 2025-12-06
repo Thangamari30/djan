@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-primary">📡 Sensor Overview</h2>
+<p class="text-muted">Monitor water quality metrics like pH, turbidity, and temperature in real time.</p>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>pH Sensor</h5>
+        <p>Status: <span class="text-success fw-bold">Active</span></p>
+        <p>Last Reading: 7.2</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Turbidity Sensor</h5>
+        <p>Status: <span class="text-success fw-bold">Active</span></p>
+        <p>Last Reading: 1.8 NTU</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Temperature Sensor</h5>
+        <p>Status: <span class="text-success fw-bold">Active</span></p>
+        <p>Last Reading: 22.5°C</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+</body>
+</html>

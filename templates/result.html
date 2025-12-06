@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h3 class="text-primary fw-bold mb-3">🔍 Analysis Result</h3>
+
+  <h5>Water Quality Summary:</h5>
+  <ul>
+    {% for s in status %}
+    <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="alert alert-info mt-3 fs-5 text-center">{{ quality }}</div>
+
+  <h5 class="mt-4">📈 Water Quality Chart</h5>
+  <img src="{{ chart }}" class="img-fluid rounded shadow-sm" alt="Water Quality Chart">
+
+  <div class="text-center mt-4">
+    <a href="/" class="btn btn-outline-primary">Analyze Another Sample</a>
+  </div>
+</div>
+{% endblock %}
+
+</body>
+</html>

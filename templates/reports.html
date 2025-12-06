@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h3 class="text-primary fw-bold mb-3">📊 Water Quality Reports</h3>
+
+  {% if records %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th>Date</th>
+          <th>pH</th>
+          <th>DO (mg/L)</th>
+          <th>Turbidity (NTU)</th>
+          <th>Temp (°C)</th>
+          <th>TDS (ppm)</th>
+          <th>Quality</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in records %}
+        <tr>
+          <td>{{ row["Date"] }}</td>
+          <td>{{ row["pH"] }}</td>
+          <td>{{ row["DO"] }}</td>
+          <td>{{ row["Turbidity"] }}</td>
+          <td>{{ row["Temperature"] }}</td>
+          <td>{{ row["TDS"] }}</td>
+          <td>{{ row["Quality"] }}</td>
+         <td> <form action="/delete_report/{{ loop.index0 }}" method="post" onsubmit="return confirm('Are you sure you want to delete all reports?');">
+    <button type="submit" class="btn btn-danger">Delete Report</button>
+</form>
+         </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-end mt-3">
+    <a href="{{ url_for('download_report') }}" class="btn btn-success">⬇️ Download CSV Report</a>
+  </div>
+
+  {% else %}
+  <div class="alert alert-info text-center">No reports available yet. Run an analysis to get started!</div>
+  {% endif %}
+</div>
+{% endblock %}
+
+</body>
+</html>
